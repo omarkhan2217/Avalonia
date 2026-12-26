@@ -319,13 +319,14 @@ namespace Avalonia.X11
             }
             else if (ev.evtype == XiEventType.XI_Enter)
             {
+                // The X server leaves ev.mods.Effective at 0 for enter events.
                 client.ScheduleXI2Input(new RawPointerEventArgs(
                     client.MouseDevice,
                     (ulong)ev.time.ToInt64(),
                     client.InputRoot,
                     RawPointerEventType.Move,
                     new Point(ev.event_x, ev.event_y),
-                    ((XModifierMask)ev.mods.Effective).ToRawInputModifiers()));
+                    ((XModifierMask)(ev.mods.Base | ev.mods.Latched | ev.mods.Locked)).ToRawInputModifiers()));
             }
         }
 
